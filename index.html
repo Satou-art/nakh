@@ -1,28 +1,70 @@
 <!doctype html>
-<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>کارگاه نخ و میخ</title>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10110f"><meta name="description" content="عکس دلخواهتان را به یک اثر هنری نخ و میخ تبدیل کنید؛ با پیش‌نمایش زنده، تنظیمات دقیق و نقشه‌ی آماده‌ی چاپ."><title>نخ و میخ | هنر در امتداد یک نخ</title>
 <style>
-:root{color-scheme:light;--bg:#e6e8ee;--card:#fff;--ink:#17203a;--mut:#667;--line:#ccd0dc;--a:#b3243b}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#121728;--card:#1b2238;--ink:#eef0f6;--mut:#99a2bd;--line:#323b58;--a:#f0566d}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.7 Vazirmatn,Tahoma,sans-serif}
-header{padding:14px 24px;border-bottom:2px solid var(--a);font-size:22px;font-weight:700}
-main{display:grid;grid-template-columns:300px 1fr;gap:18px;max-width:1150px;margin:auto;padding:18px}
-.c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px;min-width:0}
-h2{font-size:15px;margin:0 0 8px}label{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:5px 0}
-input[type=range]{width:140px;accent-color:var(--a)}input[type=number]{width:80px}
-button,.f{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:9px;padding:6px 12px;margin:3px}
-.m{background:var(--a);border-color:var(--a);color:#fff}button:disabled{opacity:.4}.f{display:block;text-align:center}.f input{display:none}
-#src{width:100%;border-radius:50%;background:#fff;cursor:grab;touch-action:none}
-#out{display:block;width:min(100%,620px);margin:auto;border-radius:50%;background:#fff;box-shadow:0 0 0 10px #9a7650,0 18px 40px #0006}
-#status{text-align:center;margin-top:18px;font-weight:700}progress{width:100%;accent-color:var(--a)}
+:root{color-scheme:dark;--bg:#10110f;--panel:#191a17;--panel-hi:#20211d;--ink:#f4f0e8;--mut:#aaa69b;--line:#37372f;--gold:#d7b779;--gold-hi:#f0d59c;--wine:#74464d;--radius:20px}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% 0%,#392c242e,transparent 34rem),radial-gradient(ellipse at 92% 34%,#4b39401c,transparent 38rem),var(--bg);color:var(--ink);font:15px/1.8 Vazirmatn,Tahoma,sans-serif}
+button,input{font:inherit}
+button,.f{cursor:pointer}
+header{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:14px max(24px,calc((100vw - 1400px)/2));border-bottom:1px solid #ffffff12;background:#10110fe8;backdrop-filter:blur(18px)}
+.brand{display:flex;align-items:center;gap:12px;font-size:18px;font-weight:700;letter-spacing:-.04em}
+.brand-mark{display:grid;place-items:center;width:40px;height:40px;border:1px solid #d7b77970;border-radius:50%;color:var(--gold);font:22px/1 Georgia,serif}
+.brand-note{color:var(--mut);font-size:12px}
+main{max-width:1440px;margin:auto;padding:38px clamp(18px,4vw,56px) 64px}
+.hero{position:relative;overflow:hidden;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:12px 4px 32px}
+.hero:before{content:"";position:absolute;left:5%;top:-115px;width:310px;height:310px;border:1px solid #d7b77920;border-radius:50%;box-shadow:0 0 0 26px #d7b77908,0 0 0 56px #d7b77905;pointer-events:none}
+.eyebrow{margin:0 0 10px;color:var(--gold);font-size:11px;font-weight:700;letter-spacing:.17em}
+.hero h1{max-width:760px;margin:0;font-size:clamp(30px,5vw,56px);font-weight:500;line-height:1.25;letter-spacing:-.045em}
+.hero h1 span{color:var(--gold)}
+.hero-copy{max-width:340px;margin:12px 0 0;color:var(--mut);font-size:14px}
+.hero-note{position:relative;flex:none;padding:10px 16px;border:1px solid #d7b77938;border-radius:999px;color:var(--gold-hi);font-size:12px}
+.workspace{display:grid;grid-template-columns:minmax(290px,360px) minmax(0,1fr);align-items:start;gap:22px}
+.controls,.results{min-width:0}
+.c{margin-bottom:16px;padding:20px;background:linear-gradient(145deg,#1c1d19f2,#161714f2);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 12px 36px #00000012}
+h2{margin:0 0 15px;font-size:16px;font-weight:600;letter-spacing:-.025em}
+.section-note{margin:-8px 0 14px;color:var(--mut);font-size:12px}
+label{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:9px 0;color:#ded9ce;font-size:13px}
+input[type=range]{width:145px;accent-color:var(--gold)}
+input[type=number]{width:94px;padding:7px 10px;border:1px solid var(--line);border-radius:10px;background:#11120f;color:var(--ink);text-align:center}
+input[type=checkbox]{width:17px;height:17px;accent-color:var(--gold)}
+button,.f{font:inherit;border:1px solid var(--line);background:var(--panel-hi);color:var(--ink);border-radius:12px;padding:9px 14px;transition:transform .18s,border-color .18s,background .18s}
+button:hover:not(:disabled),.f:hover{transform:translateY(-1px);border-color:#d7b77980}
+button:focus-visible,.f:focus-within,input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.m{background:linear-gradient(135deg,#e8cb8c,#c8a35f);border-color:transparent;color:#201b12;font-weight:700}
+button:disabled{opacity:.4;cursor:not-allowed}
+.f{display:block;text-align:center}.f input{display:none}
+.upload{margin:0 0 14px;padding:11px}
+.range-caption{display:flex;justify-content:space-between;align-items:center;margin:16px 0 4px;color:var(--mut);font-size:11px}
+#src{display:block;width:min(100%,270px);margin:auto;border:1px solid #d7b77935;border-radius:50%;background:#fff;cursor:grab;touch-action:none}
+#pre{display:block;width:min(100%,250px);margin:12px auto 0;border:1px solid #ffffff15;border-radius:50%;background:#fff}
+.mid{text-align:center;color:var(--mut);font-size:12px}
+.setting-group+.setting-group{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.actions button{flex:1}
+.stage-card{padding:clamp(16px,3vw,30px);background:radial-gradient(ellipse at center,#26231c 0,#1b1b18 52%,#171815 100%)}
+.stage-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}
+.stage-head h2{margin:0}
+.stage-label{color:var(--gold);font-size:11px}
+#out{display:block;width:min(100%,660px);margin:auto;border:1px solid #d7b77955;border-radius:50%;background:#fff;box-shadow:0 0 0 8px #d7b77917,0 20px 60px #0008}
+#status{margin-top:24px;text-align:center;font-weight:600}
+progress{display:block;width:min(100%,440px);height:4px;margin:14px auto 0;overflow:hidden;border:0;border-radius:99px;background:#34342e;accent-color:var(--gold)}
+progress::-webkit-progress-bar{background:#34342e;border-radius:99px}progress::-webkit-progress-value{background:var(--gold);border-radius:99px}
 #trials{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
-#trials button{margin:0;text-align:center}#trials canvas{width:100%;border-radius:50%;background:#fff}#trials .sel{border:3px solid var(--a)}
-#big{font:700 76px/1.2 monospace;text-align:center;color:var(--a);direction:ltr}.mid{text-align:center}
-#print{display:none}[hidden]{display:none!important}@media(max-width:760px){main{grid-template-columns:1fr}}
-@media print{@page{size:A4;margin:8mm}body{background:#fff;color:#000}header,main{display:none}#print{display:block}.page{width:190mm;height:276mm;overflow:hidden;break-after:page}.page svg{display:block}.cols{columns:4;column-fill:auto;height:260mm;font:9.5pt/5mm monospace}}
+#trials button{margin:0;text-align:center}#trials canvas{width:100%;border-radius:50%;background:#fff}#trials .sel{border:2px solid var(--gold)}
+#big{font:700 76px/1.2 monospace;text-align:center;color:var(--gold);direction:ltr}
+#after .actions{margin:0 0 10px}
+footer{max-width:1440px;margin:auto;padding:0 clamp(18px,4vw,56px) 30px;color:var(--mut);font-size:11px}
+#print{display:none}[hidden]{display:none!important}
+@media(max-width:900px){.workspace{grid-template-columns:minmax(255px,320px) minmax(0,1fr)}.hero-note{display:none}}
+@media(max-width:700px){header{padding:10px 18px}.brand-note{display:none}main{padding-top:24px}.hero{padding-bottom:22px}.workspace{grid-template-columns:1fr}.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 14px}.stage-card{padding:16px}}
+@media(max-width:380px){.c{padding:16px}.stage-head{align-items:flex-start;flex-direction:column;gap:4px}label{gap:6px;font-size:12px}input[type=range]{width:120px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+@media print{@page{size:A4;margin:8mm}body{background:#fff;color:#000}header,main,footer{display:none}#print{display:block}.page{width:190mm;height:276mm;overflow:hidden;break-after:page}.page svg{display:block}.cols{columns:4;column-fill:auto;height:260mm;font:9.5pt/5mm monospace}}
 </style></head><body>
-<header>کارگاه نخ و میخ</header>
-<main><aside>
-<div class="c"><label class="f m">انتخاب عکس<input type="file" id="file" accept="image/*"></label>
+<header><div class="brand"><span class="brand-mark" aria-hidden="true">ن</span><span>نخ و میخ</span></div><span class="brand-note">ساخته‌شده با صبر، یک نخ و کمی خیال</span></header>
+<main><section class="hero"><div><p class="eyebrow">هنر دست‌ساز، با نگاهی نو</p><h1>یک عکس، <span>یک نخ،</span><br>یک اثر ماندگار.</h1><p class="hero-copy">پرتره‌ی محبوبتان را به نقشه‌ی دقیق هنر نخ و میخ تبدیل کنید؛ از نخستین انتخاب تا آخرین گره، همه‌چیز در دستان شماست.</p></div><span class="hero-note">کارگاه دیجیتال هنر نخ</span></section>
+<div class="workspace"><aside class="controls">
+<div class="c"><h2>آغاز یک اثر</h2><p class="section-note">برای شروع، یک عکس واضح انتخاب کنید.</p><label class="f m upload">انتخاب عکس<input type="file" id="file" accept="image/*"></label>
 <canvas id="src" width="500" height="500"></canvas><div class="mid">عکس را بکشید. با چرخ موس بزرگ کنید.</div>
 <label>بزرگ‌نمایی<input type="range" id="zoom" min="1" max="4" step="0.02" value="1.4"></label>
 <label>روشنایی<input type="range" id="bri" min="-0.3" max="0.3" step="0.02" value="0"></label>
@@ -30,22 +72,22 @@ button,.f{font:inherit;cursor:pointer;border:1px solid var(--line);background:va
 <label>حذف پس‌زمینه<input type="range" id="vig" min="0" max="1" step="0.05" value="1"></label>
 <label>وضوح جزئیات<input type="range" id="sharp" min="0" max="1" step="0.05" value="0.6"></label>
 <label>روشنی میان‌تن‌ها<input type="range" id="tone" min="0.8" max="2.5" step="0.1" value="1.6"></label>
-<div class="mid">پیش‌نمایش زنده (ورودی الگوریتم)</div><canvas id="pre" width="500" height="500" style="width:100%;border-radius:50%"></canvas></div>
-<div class="c"><h2>کار واقعی</h2>
+<div class="range-caption"><span>پیش‌نمایش زنده</span><span>ورودی الگوریتم</span></div><canvas id="pre" width="500" height="500"></canvas></div>
+<div class="c"><h2>جزئیات ساخت</h2><p class="section-note">مشخصات فیزیکی اثر نهایی را تعیین کنید.</p>
 <label>تعداد میخ<input type="number" id="nails" value="300" min="120" max="360"></label>
 <label>قطر دایره (cm)<input type="number" id="dia" value="50" min="20" max="120"></label>
 <label>ضخامت نخ (mm)<input type="number" id="thick" value="0.18" min="0.08" max="1" step="0.01"></label>
 <label>حداکثر خط<input type="number" id="max" value="4000" min="1000" max="6000" step="250"></label>
 <label>نخ سفید روی زمینه‌ی سیاه<input type="checkbox" id="inv"></label>
-<div id="bgNote"></div><button id="manual" disabled>ساخت دستی</button><button class="m" id="auto" disabled>ساخت خودکار</button></div>
-</aside><section>
-<div class="c"><canvas id="out" width="1200" height="1200"></canvas><div id="status">یک عکس چهره انتخاب کنید.</div><progress id="bar" value="0" max="1"></progress></div>
+<div id="bgNote" class="mid"></div><div class="actions"><button id="manual" disabled>تنظیم دستی</button><button class="m" id="auto" disabled>پیشنهاد هوشمند</button></div></div>
+</aside><section class="results">
+<div class="c stage-card"><div class="stage-head"><h2>پیش‌نمایش اثر</h2><span class="stage-label">یک خط پیوسته، بی‌نهایت امکان</span></div><canvas id="out" width="1200" height="1200"></canvas><div id="status">برای خلق اثر، یک عکس چهره انتخاب کنید.</div><progress id="bar" value="0" max="1" aria-label="پیشرفت ساخت"></progress></div>
 <div class="c" id="tc" hidden><h2>حالت‌های آزمایش‌شده (روی هر کدام بزنید)</h2><div id="trials"></div></div>
-<div class="c" id="after" hidden><button class="m" id="play">پخش ساخت</button><button id="cmp">نگه دارید: عکس اصلی</button><button id="pMap">چاپ نقشه‌ی میخ</button><button id="pList">چاپ دستورها</button><button id="dl">ذخیره‌ی دستورها</button><button id="png">ذخیره‌ی تصویر</button>
+<div class="c" id="after" hidden><div class="actions"><button class="m" id="play">پخش ساخت</button><button id="cmp">نگه دارید: عکس اصلی</button><button id="pMap">چاپ نقشه‌ی میخ</button><button id="pList">چاپ دستورها</button><button id="dl">ذخیره‌ی دستورها</button><button id="png">ذخیره‌ی تصویر</button></div>
 <label>سرعت پخش<input type="range" id="speed" min="1" max="50" value="8"></label></div>
 <div class="c"><h2>دستیار نخ‌کشی</h2><label class="f">باز کردن فایل دستور ذخیره‌شده<input type="file" id="load" accept=".txt"></label>
 <div id="helper" hidden><div class="mid">برو به میخ</div><div id="big"></div><div class="mid" id="info"></div><div class="mid"><button id="prev">قبلی</button><button class="m" id="next">انجام شد، بعدی</button></div><label>خواندن شماره با صدا (انگلیسی)<input type="checkbox" id="voice"></label></div></div>
-</section></main><div id="print"></div>
+</section></div></main><footer>نخ و میخ — جایی برای تبدیل تصویرهای عزیزتان به هنر ماندگار.</footer><div id="print"></div>
 <script>
 function blur(a,S,r){const t=new Float32Array(a.length),o=new Float32Array(a.length);
  const pass=(i,d,st,ln)=>{for(let j=0;j<S;j++){let s=0,c=0;const at=k=>j*ln+k*st;
