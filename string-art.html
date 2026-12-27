@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>کارگاه نخ و میخ</title>
+<style>
+:root{color-scheme:light;--bg:#e6e8ee;--card:#fff;--ink:#17203a;--mut:#667;--line:#ccd0dc;--a:#b3243b}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#121728;--card:#1b2238;--ink:#eef0f6;--mut:#99a2bd;--line:#323b58;--a:#f0566d}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.7 Vazirmatn,Tahoma,sans-serif}
+header{padding:14px 24px;border-bottom:2px solid var(--a);font-size:22px;font-weight:700}
+main{display:grid;grid-template-columns:300px 1fr;gap:18px;max-width:1150px;margin:auto;padding:18px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px;min-width:0}
+h2{font-size:15px;margin:0 0 8px}label{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:5px 0}
+input[type=range]{width:140px;accent-color:var(--a)}input[type=number]{width:80px}
+button,.f{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:9px;padding:6px 12px;margin:3px}
+.m{background:var(--a);border-color:var(--a);color:#fff}button:disabled{opacity:.4}.f{display:block;text-align:center}.f input{display:none}
+#src{width:100%;border-radius:50%;background:#fff;cursor:grab;touch-action:none}
+#out{display:block;width:min(100%,620px);margin:auto;border-radius:50%;background:#fff;box-shadow:0 0 0 10px #9a7650,0 18px 40px #0006}
+#status{text-align:center;margin-top:18px;font-weight:700}progress{width:100%;accent-color:var(--a)}
+#trials{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+#trials button{margin:0;text-align:center}#trials canvas{width:100%;border-radius:50%;background:#fff}#trials .sel{border:3px solid var(--a)}
+#big{font:700 76px/1.2 monospace;text-align:center;color:var(--a);direction:ltr}.mid{text-align:center}
+#print{display:none}[hidden]{display:none!important}@media(max-width:760px){main{grid-template-columns:1fr}}
+@media print{@page{size:A4;margin:8mm}body{background:#fff;color:#000}header,main{display:none}#print{display:block}.page{width:190mm;height:276mm;overflow:hidden;break-after:page}.page svg{display:block}.cols{columns:4;column-fill:auto;height:260mm;font:9.5pt/5mm monospace}}
+</style></head><body>
+<header>کارگاه نخ و میخ</header>
+<main><aside>
+<div class="c"><label class="f m">انتخاب عکس<input type="file" id="file" accept="image/*"></label>
+<canvas id="src" width="500" height="500"></canvas><div class="mid">عکس را بکشید. با چرخ موس بزرگ کنید.</div>
+<label>بزرگ‌نمایی<input type="range" id="zoom" min="1" max="4" step="0.02" value="1.4"></label>
+<label>روشنایی<input type="range" id="bri" min="-0.3" max="0.3" step="0.02" value="0"></label>
+<label>کنتراست<input type="range" id="con" min="0.6" max="1.8" step="0.05" value="1"></label>
+<label>حذف پس‌زمینه<input type="range" id="vig" min="0" max="1" step="0.05" value="1"></label>
+<label>وضوح جزئیات<input type="range" id="sharp" min="0" max="1" step="0.05" value="0.6"></label>
+<label>روشنی میان‌تن‌ها<input type="range" id="tone" min="0.8" max="2.5" step="0.1" value="1.6"></label>
+<div class="mid">پیش‌نمایش زنده (ورودی الگوریتم)</div><canvas id="pre" width="500" height="500" style="width:100%;border-radius:50%"></canvas></div>
+<div class="c"><h2>کار واقعی</h2>
+<label>تعداد میخ<input type="number" id="nails" value="300" min="120" max="360"></label>
+<label>قطر دایره (cm)<input type="number" id="dia" value="50" min="20" max="120"></label>
+<label>ضخامت نخ (mm)<input type="number" id="thick" value="0.18" min="0.08" max="1" step="0.01"></label>
+<label>حداکثر خط<input type="number" id="max" value="4000" min="1000" max="6000" step="250"></label>
+<label>نخ سفید روی زمینه‌ی سیاه<input type="checkbox" id="inv"></label>
+<div id="bgNote"></div><button id="manual" disabled>ساخت دستی</button><button class="m" id="auto" disabled>ساخت خودکار</button></div>
+</aside><section>
+<div class="c"><canvas id="out" width="1200" height="1200"></canvas><div id="status">یک عکس چهره انتخاب کنید.</div><progress id="bar" value="0" max="1"></progress></div>
+<div class="c" id="tc" hidden><h2>حالت‌های آزمایش‌شده (روی هر کدام بزنید)</h2><div id="trials"></div></div>
+<div class="c" id="after" hidden><button class="m" id="play">پخش ساخت</button><button id="cmp">نگه دارید: عکس اصلی</button><button id="pMap">چاپ نقشه‌ی میخ</button><button id="pList">چاپ دستورها</button><button id="dl">ذخیره‌ی دستورها</button><button id="png">ذخیره‌ی تصویر</button>
+<label>سرعت پخش<input type="range" id="speed" min="1" max="50" value="8"></label></div>
+<div class="c"><h2>دستیار نخ‌کشی</h2><label class="f">باز کردن فایل دستور ذخیره‌شده<input type="file" id="load" accept=".txt"></label>
+<div id="helper" hidden><div class="mid">برو به میخ</div><div id="big"></div><div class="mid" id="info"></div><div class="mid"><button id="prev">قبلی</button><button class="m" id="next">انجام شد، بعدی</button></div><label>خواندن شماره با صدا (انگلیسی)<input type="checkbox" id="voice"></label></div></div>
+</section></main><div id="print"></div>
+<script>
+function blur(a,S,r){const t=new Float32Array(a.length),o=new Float32Array(a.length);
+ const pass=(i,d,st,ln)=>{for(let j=0;j<S;j++){let s=0,c=0;const at=k=>j*ln+k*st;
+  for(let k=0;k<r;k++){s+=i[at(k)];c++}
+  for(let k=0;k<S;k++){if(k+r<S){s+=i[at(k+r)];c++}if(k-r-1>=0){s-=i[at(k-r-1)];c--}d[at(k)]=s/c}}};
+ pass(a,t,1,S);pass(t,o,S,1);return o}
+function grad(a,S){const g=new Float32Array(a.length);for(let i=0;i<a.length-S-1;i++)g[i]=Math.hypot(a[i+1]-a[i],a[i+S]-a[i]);return g}
+function corr(a,b,w){let W=0,x=0,y=0;for(let i=0;i<a.length;i++){W+=w[i];x+=w[i]*a[i];y+=w[i]*b[i]}x/=W;y/=W;
+ let p=0,q=0,r=0;for(let i=0;i<a.length;i++){const u=a[i]-x,v=b[i]-y;p+=w[i]*u*v;q+=w[i]*u*u;r+=w[i]*v*v}return p/Math.sqrt(q*r+1e-12)}
+// local contrast + sharpening + tone curve
+function enhance(v,S,sharp,tone){const m=blur(v,S,40),sd=blur(v.map((x,i)=>(x-m[i])**2),S,40);
+ const a=v.map((x,i)=>Math.max(0,Math.min(1,(1-sharp)*x+sharp*(.45+.25*(x-m[i])/(Math.sqrt(sd[i])+.08))))),soft=blur(blur(a,S,4),S,4);
+ return a.map((x,i)=>Math.pow(Math.max(0,Math.min(1,x+sharp*(x-soft[i]))),tone))}
+function* greedy({ref,tgt,keep,S,N,alpha,max,sharp,tone}){
+ const res=enhance(ref,S,sharp,tone),aim=enhance(tgt,S,.5,1.5),wt=new Float32Array(S*S),cov=new Float32Array(S*S);
+ const e=blur(blur(grad(blur(blur(tgt,S,2),S,2),S),S,6),S,6),top97=e.slice().sort()[e.length*.97|0]+1e-9;
+ for(let y=0;y<S;y++)for(let x=0;x<S;x++){const k=y*S+x,dx=x/S-.5,dy=y/S-.5,f=Math.max(0,Math.min(1,(.5-Math.hypot(dx/.85,dy))/.15));
+  res[k]*=f*keep[k];aim[k]*=f*keep[k];wt[k]=(.3+f)*(1+Math.min(1,e[k]/top97))}
+ const P=[...Array(N)].map((_,i)=>{const t=2*Math.PI*i/N-Math.PI/2;return[(S-1)/2+(S/2-2)*Math.cos(t),(S-1)/2+(S/2-2)*Math.sin(t)]});
+ const cache=new Map(),used=new Set(),path=[0],gap=Math.round(N/12),key=(a,b)=>a<b?a*1000+b:b*1000+a;
+ const line=(a,b)=>{let l=cache.get(key(a,b));if(l)return l;const[x0,y0]=P[a],[x1,y1]=P[b],n=Math.ceil(Math.hypot(x1-x0,y1-y0));l=new Int32Array(n+1);
+  for(let i=0;i<=n;i++)l[i]=Math.round(y0+(y1-y0)*i/n)*S+Math.round(x0+(x1-x0)*i/n);cache.set(key(a,b),l);return l};
+ while(path.length<=max){const a=path[path.length-1];let to=-1,best=-.02;
+  for(let b=0;b<N;b++){const d=Math.abs(a-b);if(Math.min(d,N-d)<gap||used.has(key(a,b))||path.slice(-16).includes(b))continue;
+   let s=0,w=0;for(const p of line(a,b)){s+=res[p]*wt[p];w+=wt[p]}if(s>best*w){best=s/w;to=b}}
+  if(to<0)break;
+  for(const p of line(a,to)){res[p]-=alpha*.45;cov[p]+=(1-cov[p])*alpha}
+  used.add(key(a,to));path.push(to);if(path.length%20==0)yield}
+ const C=blur(blur(cov,S,3),S,3),A=blur(blur(aim,S,3),S,3);
+ return{path,score:.5*corr(C,A,wt)+.5*corr(grad(C,S),grad(A,S),wt)}}
+</script>
+<script>
+const $=id=>document.getElementById(id),src=$('src').getContext('2d',{willReadFrequently:true}),out=$('out').getContext('2d');
+let img,ox=0,oy=0,path=[],N=240,D=500,T=.18,inv=false,anim,step=1,job=0;
+const num=(id,a,b)=>Math.min(b,Math.max(a,+$(id).value||a));
+const say=t=>$('status').textContent=t;
+
+function drawSrc(){if(!img)return;const side=Math.min(img.width,img.height)/+$('zoom').value;
+ ox=Math.max(-1,Math.min(1,ox));oy=Math.max(-1,Math.min(1,oy));
+ src.fillStyle='#fff';src.fillRect(0,0,500,500);
+ src.drawImage(img,(img.width-side)/2*(1+ox),(img.height-side)/2*(1+oy),side,side,0,0,500,500)}
+// background = smooth area connected to the top and side borders
+function findBg(){const n=125,c=document.createElement('canvas');c.width=c.height=n;const g=c.getContext('2d');g.drawImage($('src'),0,0,n,n);
+ const p=g.getImageData(0,0,n,n).data,m=new Uint8Array(n*n),q=[];
+ const dist=(i,c)=>Math.hypot(p[4*i]-c[0],p[4*i+1]-c[1],p[4*i+2]-c[2]),rgb=i=>[p[4*i],p[4*i+1],p[4*i+2]];
+ const seeds=[];for(let k=0;k<n;k++)seeds.push(k,k*n,k*n+n-1);
+ const med=[0,1,2].map(j=>seeds.map(i=>p[4*i+j]).sort((a,b)=>a-b)[seeds.length>>1]);
+ for(const i of seeds)if(!m[i]&&dist(i,med)<30){m[i]=1;q.push(i)}
+ while(q.length){const i=q.pop();for(const j of[i-1,i+1,i-n,i+n])if(j>=0&&j<n*n&&Math.abs(j%n-i%n)<2&&!m[j]&&dist(j,med)<30&&dist(j,rgb(i))<14){m[j]=1;q.push(j)}}
+ const part=m.reduce((a,b)=>a+b,0)/(n*n);return{n,m,ok:part>.08&&part<.7}}
+function ref(S,con,bri,cut=0){const bg=findBg(),isBg=i=>bg.ok&&bg.m[(i/S/S*bg.n|0)*bg.n+((i%S)*bg.n/S|0)];const c=document.createElement('canvas');c.width=c.height=S;const g=c.getContext('2d');g.drawImage($('src'),0,0,S,S);
+ const p=g.getImageData(0,0,S,S).data,v=new Float32Array(S*S);for(let i=0;i<v.length;i++)v[i]=(.299*p[i*4]+.587*p[i*4+1]+.114*p[i*4+2])/255;
+ const s=v.filter((x,i)=>!isBg(i)).sort(),lo=s[s.length*.02|0],hi=s[s.length*.98|0]||1;
+ return v.map((x,i)=>{let y=((x-lo)/(hi-lo+1e-6)-.5)*con+.5+bri;y=Math.max(0,Math.min(1,y));return(inv?y:1-y)*(isBg(i)?1-cut:1)})}
+function keepMask(S){const bg=findBg(),cut=+$('vig').value,k=new Float32Array(S*S);
+ for(let i=0;i<S*S;i++){const x=i%S,y=i/S|0;k[i]=bg.ok?(bg.m[(y*bg.n/S|0)*bg.n+(x*bg.n/S|0)]?1-cut:1):1-cut*Math.max(0,Math.min(1,(Math.hypot(x/S-.5,y/S-.5)-.28)/.17))}return k}
+let pending;
+function preview(){if(!img||pending)return;pending=requestAnimationFrame(()=>{pending=0;const S=500,inv0=inv;inv=$('inv').checked;
+ const v=enhance(ref(S,+$('con').value,+$('bri').value),S,+$('sharp').value,+$('tone').value),k=keepMask(S),d=new ImageData(S,S),white=inv;inv=inv0;
+ for(let i=0;i<S*S;i++){const f=Math.max(0,Math.min(1,(.5-Math.hypot((i%S/S-.5)/.85,(i/S|0)/S-.5))/.15)),t=v[i]*k[i]*f*255;
+  d.data[4*i]=d.data[4*i+1]=d.data[4*i+2]=white?t:255-t;d.data[4*i+3]=255}
+ $('pre').getContext('2d').putImageData(d,0,0)})}
+function solve(c,max){const id=job,S=500,keep=keepMask(S);
+ const g=greedy({ref:ref(S,c.con,+$('bri').value),tgt:ref(S,1,0),keep,S,N,alpha:Math.min(1,T*S/D),max,sharp:c.sharp,tone:c.tone});
+ return new Promise((ok,no)=>{(function tick(){if(id!==job)return;try{const end=Date.now()+60;let r;do r=g.next();while(!r.done&&Date.now()<end);
+  r.done?ok(r.value):setTimeout(tick)}catch(e){say('خطا: '+e.message);no(e)}})()})}
+// centre the crop on skin-coloured pixels
+function autoCrop(){const c=document.createElement('canvas'),w=c.width=160,h=c.height=Math.round(160*img.height/img.width),g=c.getContext('2d');
+ g.drawImage(img,0,0,w,h);const p=g.getImageData(0,0,w,h).data;let n=0,x=0,y=0;
+ for(let i=0;i<w*h;i++){const R=p[4*i],G=p[4*i+1],B=p[4*i+2],cb=128-.169*R-.331*G+.5*B,cr=128+.5*R-.419*G-.081*B;
+  if(cb>77&&cb<127&&cr>137&&cr<177&&R>60){n++;x+=i%w;y+=i/w|0}}
+ ox=oy=0;if(n<w*h*.03)return;const side=Math.min(w,h)/+$('zoom').value;
+ if(w>side)ox=(x/n-side/2)/((w-side)/2)-1;if(h>side)oy=(y/n-side/2)/((h-side)/2)-1}
+const nail=(i,r,c)=>{const a=2*Math.PI*i/N-Math.PI/2;return[c+r*Math.cos(a),c+r*Math.sin(a)]};
+function clear(g,size){g.globalAlpha=1;g.fillStyle=inv?'#000':'#fff';g.fillRect(0,0,size,size)}
+function lines(g,p,from,to,size){g.strokeStyle=inv?'#fff':'#000';g.lineWidth=T*size/D;
+ for(let i=Math.max(1,from);i<to;i++){g.beginPath();g.moveTo(...nail(p[i-1],size/2-3,size/2));g.lineTo(...nail(p[i],size/2-3,size/2));g.stroke()}}
+
+function readWork(){cancelAnimationFrame(anim);
+ N=Math.round(num('nails',120,360));D=num('dia',20,120)*10;T=num('thick',.08,1);inv=$('inv').checked;drawSrc();$('after').hidden=true}
+async function manual(){const id=++job;readWork();$('tc').hidden=true;say('در حال ساخت...');
+ const r=await solve({con:+$('con').value,sharp:+$('sharp').value,tone:+$('tone').value},num('max',1000,6000));if(id===job)build(r)}
+async function auto(){const id=++job;readWork();$('bri').value=0;$('vig').value=findBg().ok?1:0;preview();$('tc').hidden=false;$('trials').innerHTML='';drawSrc();
+ const max=num('max',1000,6000),res=[],found=findBg().ok;
+ const C=[[1,.6,1.6],[1,.35,1.3],[1,.6,1.2],[1.3,.6,1.6],[1,.8,2]];
+ for(const[con,sharp,tone]of C){say(`آزمایش حالت ${res.length+1} از ${C.length}`);$('bar').value=res.length/C.length;
+  const r=await solve({con,sharp,tone},max);if(id!==job)return;
+  const b=document.createElement('button'),cv=document.createElement('canvas');cv.width=cv.height=600;
+  const g=cv.getContext('2d');clear(g,600);lines(g,r.path,1,r.path.length,600);
+  const item={...r,con,sharp,tone,b};b.append(cv,`امتیاز ${Math.round(r.score*100)}، ${r.path.length-1} خط`);
+  b.onclick=()=>{job++;build(item)};$('trials').append(b);res.push(item)}
+ const win=res.reduce((a,b)=>b.score>a.score?b:a);$('con').value=win.con;$('sharp').value=win.sharp;$('tone').value=win.tone;preview();win.b.append(' ★ پیشنهاد');
+ $('bgNote').textContent=found?'پس‌زمینه‌ی یک‌دست پیدا و حذف شد.':'پس‌زمینه‌ی یک‌دست پیدا نشد.';$('bar').value=1;build(win)}
+
+function build(it){cancelAnimationFrame(anim);[...$('trials').children].forEach(b=>b.classList.toggle('sel',b===it.b));
+ path=it.path;clear(out,1200);lines(out,path,1,path.length,1200);$('after').hidden=false;
+ say(`${path.length-1} خط، حدود ${meters()} متر نخ، حدود ${Math.round((path.length-1)*8/3600*10)/10} ساعت کار`);startHelper()}
+
+const meters=()=>Math.ceil(path.slice(1).reduce((s,b,i)=>s+D*Math.sin(Math.PI*Math.abs(b-path[i])/N),0)*1.1/1000);
+const nm=i=>'N'+String(i+1).padStart(3,'0');
+const rows=()=>path.slice(1).map((b,i)=>`L${String(i+1).padStart(4,'0')} ${nm(path[i])}>${nm(b)}`);
+function save(name,url){const a=document.createElement('a');a.href=url;a.download=name;a.click()}
+const store=()=>'sa:'+path.length+':'+path.slice(0,30).join('.');
+function startHelper(){step=1;try{step=+localStorage.getItem(store())||1}catch{}$('helper').hidden=false;show()}
+function show(speak){step=Math.max(1,Math.min(path.length-1,step));$('big').textContent=path[step]+1;
+ $('info').textContent=`خط ${step} از ${path.length-1}، از میخ ${path[step-1]+1}`;
+ try{localStorage.setItem(store(),step)}catch{}
+ if(speak&&$('voice').checked&&window.speechSynthesis){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(path[step]+1);u.lang='en-US';speechSynthesis.speak(u)}}
+$('next').onclick=()=>{step++;show(true)};$('prev').onclick=()=>{step--;show(true)};
+addEventListener('keydown',e=>{if($('helper').hidden||/INPUT|BUTTON/.test(e.target.tagName))return;
+ if(e.code==='Space'||e.code==='ArrowLeft'){e.preventDefault();$('next').click()}if(e.code==='ArrowRight')$('prev').click()});
+
+$('file').onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image();
+ im.onload=()=>{img=im;autoCrop();$('auto').disabled=$('manual').disabled=false;auto()};im.onerror=()=>say('این فایل باز نشد. یک فایل JPG یا PNG انتخاب کنید.');im.src=URL.createObjectURL(f)};
+$('auto').onclick=auto;$('manual').onclick=manual;['zoom','bri','con','vig','sharp','tone','inv'].forEach(i=>$(i).oninput=()=>{drawSrc();preview()});
+let drag;const s=$('src');s.onpointerdown=e=>{drag=[e.clientX,e.clientY];s.setPointerCapture(e.pointerId)};s.onpointerup=s.onpointercancel=()=>drag=null;
+s.onpointermove=e=>{if(!drag)return;ox-=(e.clientX-drag[0])*2/s.clientWidth;oy-=(e.clientY-drag[1])*2/s.clientWidth;drag=[e.clientX,e.clientY];drawSrc();preview()};
+s.onwheel=e=>{e.preventDefault();$('zoom').value=+$('zoom').value-e.deltaY/1000;drawSrc();preview()};
+$('play').onclick=()=>{cancelAnimationFrame(anim);clear(out,1200);let i=1;(function f(){const to=Math.min(path.length,i+ +$('speed').value);lines(out,path,i,to,1200);i=to;say(`خط ${i-1}: میخ ${path[i-2]+1} به ${path[i-1]+1}`);if(i<path.length)anim=requestAnimationFrame(f)})()};
+$('cmp').onpointerdown=()=>{cancelAnimationFrame(anim);out.drawImage($('src'),0,0,1200,1200)};
+$('cmp').onpointerup=$('cmp').onpointerleave=$('cmp').onpointercancel=()=>{clear(out,1200);lines(out,path,1,path.length,1200)};
+$('png').onclick=()=>save('string-art.png',$('out').toDataURL());
+$('dl').onclick=()=>save('string-art.txt',URL.createObjectURL(new Blob([[`; NAILS=${N} DIAMETER=${D} THREAD=${T}`,'; N001 = top, clockwise. One continuous thread.',...rows()].join('\n')])));
+$('load').onchange=async e=>{const f=e.target.files[0];if(!f)return;const t=await f.text(),m=[...t.matchAll(/N(\d+)>N(\d+)/g)],n=/NAILS=(\d+)/.exec(t);
+ if(!m.length||!n){say('این فایل دستور معتبر نیست.');return}job++;N=+n[1];D=+(/DIAMETER=(\d+)/.exec(t)?.[1]||500);T=+(/THREAD=([\d.]+)/.exec(t)?.[1]||.18);
+ path=[m[0][1]-1,...m.map(x=>x[2]-1)];clear(out,1200);lines(out,path,1,path.length,1200);$('after').hidden=false;say('فایل دستور باز شد.');startHelper()};
+const print2=h=>{$('print').innerHTML=h;setTimeout(()=>print(),100)};
+$('pMap').onclick=()=>{const R=D/2,W=D+30,c=W/2,fs=Math.min(3,Math.PI*D/N*.55);
+ let art=`<circle cx="${c}" cy="${c}" r="${R}" fill="none" stroke="#000" stroke-width=".3"/><path d="M${c-10} ${c}h20M${c} ${c-10}v20" stroke="#000" stroke-width=".3"/>`,h='';
+ for(let i=0;i<N;i++){const[x,y]=nail(i,R,c),[tx,ty]=nail(i,R+7,c),d=360*i/N-90;art+=`<circle cx="${x}" cy="${y}" r=".8"/><text x="${tx}" y="${ty}" font-size="${fs}" text-anchor="middle" dominant-baseline="middle" transform="rotate(${d>90?d+180:d} ${tx} ${ty})">${i+1}</text>`}
+ const C=Math.ceil((W-10)/180),Rn=Math.ceil((W-10)/266);
+ for(let r=0;r<Rn;r++)for(let k=0;k<C;k++){const x=k*180,y=r*266;h+=`<div class="page"><svg width="190mm" height="276mm" viewBox="${x} ${y} 190 276">${art}<g font-size="4"><text x="${x+60}" y="${y+262}">R${r+1} C${k+1} / ${Rn}x${C}</text><path d="M${x+60} ${y+267}h100" stroke="#000" stroke-width=".6"/><text x="${x+60}" y="${y+273}">100 mm</text></g></svg></div>`}
+ print2(h)};
+$('pList').onclick=()=>{const l=rows(),m=meters();let h='';for(let i=0;i<l.length;i+=200)h+=`<div class="page" dir="ltr">Page ${i/200+1}/${Math.ceil(l.length/200)} | nails ${N} | ${D} mm | thread ${m} m<div class="cols">${l.slice(i,i+200).map(s=>'&#9633; '+s.replace('>','&gt;')).join('<br>')}</div></div>`;print2(h)};
+</script></body></html>
