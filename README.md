@@ -1,29 +1,29 @@
-# نخ و میخ
+# String Art Studio
 
-کارگاه آنلاین ساخت هنر نخ و میخ از عکس، با رابط کاربری فارسی و راست‌چین.
+A Persian, right-to-left web app for turning photos into string-art patterns.
 
-## اجرا
+## Run locally
 
-این سایت ایستا است و به نصب وابستگی یا مرحله‌ی ساخت نیاز ندارد. فایل `index.html` را در یک مرورگر به‌روز باز کنید. فونت Vazirmatn از Google Fonts بارگیری می‌شود؛ اگر در دسترس نباشد، فونت جایگزین سیستم استفاده خواهد شد.
+This is a static site with no build step or package installation required. Open `index.html` in a modern browser. The Vazirmatn font is loaded from Google Fonts; a system font is used as a fallback if it is unavailable.
 
-## انتشار با GitHub Pages
+## Publish with GitHub Pages
 
-1. مخزن را در GitHub ایجاد کنید و فایل‌های پروژه را به شاخه‌ی `main` بفرستید.
-2. در مخزن، به **Settings → Pages** بروید.
-3. در بخش **Build and deployment**، گزینه‌ی **Deploy from a branch** را انتخاب کنید.
-4. شاخه‌ی `main` و پوشه‌ی `/(root)` را انتخاب و ذخیره کنید.
-5. پس از اتمام انتشار، نشانی سایت در همان صفحه‌ی Pages نمایش داده می‌شود.
+1. Create a GitHub repository and push the project files to the `main` branch.
+2. In the repository, go to **Settings → Pages**.
+3. Under **Build and deployment**, select **Deploy from a branch**.
+4. Select the `main` branch and the `/(root)` folder, then save.
+5. Once deployment finishes, GitHub Pages will show the site URL on the Pages settings screen.
 
-برای مخزنی با نام `username.github.io`، سایت در ریشه‌ی دامنه منتشر می‌شود؛ برای بقیه‌ی مخزن‌ها، نشانی معمولاً `https://username.github.io/repository-name/` است.
+For a repository named `username.github.io`, the site is published at the domain root. For other repositories, the URL is usually `https://username.github.io/repository-name/`.
 
-## حریم خصوصی
+## Privacy
 
-عکس انتخاب‌شده در مرورگر پردازش می‌شود و این برنامه آن را به سرور ارسال نمی‌کند. برای نمایش فونت Vazirmatn، مرورگر به Google Fonts درخواست می‌فرستد؛ بقیه‌ی برنامه بدون سرویس سمت سرور کار می‌کند.
+Selected photos are processed in the browser and are not uploaded by this app. The browser requests the Vazirmatn font from Google Fonts; the rest of the app runs without a server.
 
-## امکانات
+## Features
 
-- تنظیم قاب و اصلاح نور و کنتراست عکس
-- ساخت خودکار یا دستی نقشه‌ی مسیر نخ
-- مقایسه‌ی ۱۰ حالت پردازش عکس
-- پیش‌نمایش و پخش گام‌به‌گام ساخت
-- ذخیره‌ی تصویر و دستورها، چاپ نقشه و استفاده از دستیار نخ‌کشی
+- Crop and adjust photo brightness and contrast
+- Generate string paths automatically or manually
+- Compare 10 image-processing presets
+- Preview and play the build step by step
+- Save images and instructions, print nail maps, and use the stringing assistant
